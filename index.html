@@ -4,26 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amir Etefaghi Daryani · Computer Vision Researcher</title>
-<meta name="description" content="Amir Etefaghi Daryani — Computer Vision Researcher at the University of Florida. 3D shape reconstruction, multi-view geometry, and superquadric primitive abstraction for spatial computing.">
+<meta name="description" content="Amir Etefaghi Daryani, Computer Vision Researcher at the University of Florida. 3D shape reconstruction, multi-view geometry, and superquadric primitive abstraction for spatial computing.">
 <meta name="theme-color" content="#0b0f13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0a0a;
-    --bg-alt:#101010;
-    --surface:#151515;
-    --surface-2:#1c1c1c;
-    --border:#2c2c2c;
-    --border-soft:#1e1e1e;
-    --text:#f3f3f1;
-    --text-muted:#9a9a97;
-    --text-dim:#5a5a58;
-    --accent:#ffffff;
-    --accent-dim:#7c7c79;
-    --warm:#c9c9c6;
-    --rec:#e9e9e6;
+    --bg:#0e0f11;
+    --bg-alt:#121316;
+    --surface:#17181b;
+    --surface-2:#1d1e22;
+    --border:#34353a;
+    --border-soft:#222327;
+    --text:#ece8e1;
+    --text-muted:#bdb9b0;
+    --text-dim:#8a877f;
+    --accent:#e8a33d;
+    --accent-dim:#8a6a38;
+    --warm:#d8b98a;
+    --rec:#e8a33d;
     --font-display:'Space Grotesk', sans-serif;
     --font-body:'Source Serif 4', Georgia, serif;
     --font-mono:'JetBrains Mono', ui-monospace, monospace;
@@ -83,47 +83,6 @@
     background-position: center center;
     opacity: 0.4;
   }
-
-  /* Motion Scene — a dedicated, self-contained scroll section (not a page-wide background) */
-  .motion-scene-wrapper{
-    position:relative;
-    height:420vh;
-    padding:0;
-    border-top:1px solid var(--border-soft);
-  }
-  .motion-scene-wrapper.reduced-motion{ height:auto; }
-  .motion-sticky{
-    position:sticky;
-    top:0;
-    height:100vh;
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-    background:
-      radial-gradient(ellipse at 50% 20%, #141414 0%, var(--bg) 62%);
-  }
-  .motion-scene-wrapper.reduced-motion .motion-sticky{ position:relative; height:70vh; }
-  #motionScene{ width:min(78vmin, 620px); height:min(78vmin, 620px); overflow:visible; }
-  @media (max-width:820px){
-    .motion-scene-wrapper{ height:320vh; }
-    #motionScene{ width:min(92vmin, 460px); height:min(92vmin, 460px); }
-  }
-
-  .motion-eyebrow{
-    position:absolute; top:96px; left:50%; transform:translateX(-50%);
-    font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; color:var(--text-dim);
-    text-align:center;
-  }
-  .motion-caption{
-    position:absolute; bottom:56px; left:50%; transform:translateX(-50%);
-    font-family:var(--font-mono); font-size:12.5px; letter-spacing:.14em; color:var(--accent);
-    opacity:0; transition:opacity .35s ease; text-align:center; white-space:nowrap;
-  }
-  .motion-caption.active{ opacity:1; }
-  .motion-scene-wrapper.reduced-motion .motion-caption{ position:relative; bottom:auto; margin-top:18px; opacity:1; }
-
-  #radarSweep{ transform-origin:0 0; animation:radarspin 5s linear infinite; }
-  @keyframes radarspin{ to{ transform:rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce){ #radarSweep{ animation:none; } }
 
   /* Page & Layout */
   .page{ position:relative; z-index:2; }
@@ -295,6 +254,37 @@
   .social-grid a:hover{ border-color:var(--accent); color:var(--accent); }
 
   footer{ padding:40px var(--frame-pad) 60px; font-family:var(--font-mono); font-size:11px; color:var(--text-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; max-width:1080px; margin:0 auto; }
+
+  /* Primitives theme */
+  [hidden]{ display:none !important; }
+  .hud{ background:var(--bg); border-bottom:1px solid var(--border-soft); }
+  .vf-corner{ display:none; }
+  .sidenav{ display:none; }
+  @media (min-width:1360px){ .sidenav{ display:flex; } }
+  .avatar{ width:84px; height:84px; border-radius:50%; object-fit:cover; object-position:50% 25%; border:2px solid var(--accent); margin-bottom:22px; }
+  .hero{ padding:80px 0 40px; }
+  .hero-pin{ width:100%; }
+  .hero-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); }
+  .hero h1{ font-size:clamp(34px,4.6vw,56px); }
+  .fit canvas{ display:block; width:100%; height:min(56vh,460px); }
+  .fit-bar{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .fit-bar button{ font-family:var(--font-mono); font-size:12.5px; min-height:44px; min-width:72px; background:transparent; color:var(--text-muted); border:1px solid var(--border); border-radius:3px; cursor:pointer; }
+  .fit-bar button[aria-pressed="true"]{ color:var(--accent); border-color:var(--accent); }
+  .fit-note{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-dim); text-align:center; }
+  @media (max-width:820px){ .hero-grid{ grid-template-columns:minmax(0,1fr); } .fit canvas{ height:300px; } }
+  .hero.pinned{ display:block; min-height:220vh; padding:0; }
+  .hero.pinned .hero-pin{ position:sticky; top:0; height:100vh; display:flex; align-items:center; padding-top:40px; }
+  .stat-head{ font-size:11.5px; letter-spacing:.14em; color:var(--accent); }
+  .lift{ position:fixed; right:14px; bottom:12px; width:150px; height:30px; z-index:57; background:var(--bg); border:1px solid var(--border-soft); border-radius:4px; pointer-events:none; }
+  @media (max-width:820px){ .lift{ display:none; } }
+  .hero-grid:has(.fit[hidden]){ grid-template-columns:minmax(0,1fr); }
+  .fit-bar.mode{ gap:0; margin-top:10px; }
+  .fit-bar.mode button{ min-width:130px; border-radius:0; }
+  .fit-bar.mode button:first-child{ border-radius:22px 0 0 22px; }
+  .fit-bar.mode button:last-child{ border-radius:0 22px 22px 0; }
+  .fit-bar.mode button[aria-pressed="true"]{ background:var(--accent); color:var(--bg); }
+  .chip-row{ grid-template-columns:repeat(2,1fr); }
+  @media (max-width:760px){ .chip-row{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -306,11 +296,8 @@
 
     <div class="hud">
       <div class="hud-left">
-        <span class="hud-item"><span class="rec-dot"></span><span class="val">LIVE</span></span>
-        <span class="hud-item hide-mobile"><span class="lbl">FOCUS</span><span class="val">LOCKED</span></span>
-        <span class="hud-item"><span class="lbl">f/</span><span class="val" id="hud-fstop">1.4</span></span>
-        <span class="hud-item"><span class="lbl">ISO</span><span class="val" id="hud-iso">100</span></span>
-        <span class="hud-item hide-mobile"><span class="lbl">ZOOM</span><span class="val" id="hud-focal">24mm</span></span>
+        <span class="hud-item"><span class="rec-dot"></span><span class="val">LIVE FIT</span></span>
+        <span class="hud-item"><span class="val" id="hud-eps">ε1 0.50 · ε2 0.50</span></span>
       </div>
       <div class="hud-right">
         <span class="hud-item hide-mobile"><span class="val">29.65°N 82.32°W</span></span>
@@ -320,22 +307,23 @@
 
     <nav class="sidenav" id="sidenav">
       <a href="#hero" data-target="hero"><span class="dash"></span>HERO</a>
-      <a href="#motion" data-target="motion"><span class="dash"></span>SCENE</a>
       <a href="#current" data-target="current"><span class="dash"></span>NOW</a>
       <a href="#about" data-target="about"><span class="dash"></span>ABOUT</a>
-      <a href="#log" data-target="log"><span class="dash"></span>LOG</a>
+      <a href="#log" data-target="log"><span class="dash"></span>RIDE LOG</a>
       <a href="#research" data-target="research"><span class="dash"></span>PAPERS</a>
       <a href="#work" data-target="work"><span class="dash"></span>WORK</a>
       <a href="#contact" data-target="contact"><span class="dash"></span>CONTACT</a>
     </nav>
 
     <section class="hero" id="hero">
+      <div class="hero-pin">
       <div class="wrap hero-grid">
         <div>
+          <img class="avatar" src="images/me.jpg" alt="Portrait of Amir Etefaghi Daryani">
           <span class="hero-eyebrow">01 · COMPUTER VISION RESEARCHER</span>
           <h1>Amir Etefaghi<br>Daryani</h1>
-          <div class="role mono">Ph.D. Student — Agricultural &amp; Biological Engineering, University of Florida</div>
-          <p class="tagline">I turn multi-view images into compact 3D worlds — query-based transformers and analytic superquadric primitive abstraction for spatial computing.</p>
+          <div class="role mono">Ph.D. Student, Agricultural &amp; Biological Engineering, University of Florida</div>
+          <p class="tagline">I turn multi-view images into compact 3D worlds using query-based transformers and analytic superquadric primitive abstraction for spatial computing.</p>
           <div class="hero-facts">
             <div><span class="lbl">BASED</span><span class="f-val">Gainesville, FL</span></div>
             <div><span class="lbl">LAB</span><span class="f-val">UF · Medeiros Lab</span></div>
@@ -343,158 +331,61 @@
           </div>
           <div class="hero-links">
             <a class="btn primary" href="mailto:amir.etefaghidar@ufl.edu">Email me</a>
-            <a class="btn" href="resume.html">Resume ↗</a>
             <a class="btn" href="https://scholar.google.com/citations?user=bo6Nt6kAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
             <a class="btn" href="https://github.com/amiretefaghi" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
-        <div class="portrait-box">
-          <div class="portrait-frame">
-            <div class="bbox-tag">AMIR_ETEFAGHI · 0.99</div>
-            <img src="images/me.jpg" alt="Portrait of Amir Etefaghi Daryani">
-            <div class="bbox"><div class="corner-tick tl"></div><div class="corner-tick tr"></div><div class="corner-tick bl"></div><div class="corner-tick br"></div></div>
+        <div class="fit" id="fit" hidden>
+          <canvas id="sq" role="img" aria-label="Superquadric motorcycle"></canvas>
+          <div class="fit-bar">
+            <button type="button" data-s="0" aria-pressed="true">ride</button>
+            <button type="button" data-s="1" aria-pressed="false">lift</button>
+            <button type="button" data-s="2" aria-pressed="false">bake</button>
           </div>
+          <div class="fit-bar mode" role="group" aria-label="Display mode">
+            <button type="button" data-m="0" aria-pressed="true">superquadrics</button>
+            <button type="button" data-m="1" aria-pressed="false">points</button>
+          </div>
+          <p class="fit-note">Eleven superquadrics, placed by hand. One representation, three hobbies.</p>
         </div>
       </div>
-      <div class="scroll-cue"><span>SCROLL</span><div class="bar"></div></div>
-    </section>
-
-    <section id="motion" class="motion-scene-wrapper" aria-label="How multi-view spatial intelligence works, illustrated through a motorcycle ride">
-      <div class="motion-sticky">
-        <span class="motion-eyebrow mono">A RIDE, ABSTRACTED — SCROLL TO CONTINUE</span>
-        <svg id="motionScene" viewBox="-300 -300 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <radialGradient id="horizonGlow" cx="50%" cy="30%" r="65%">
-              <stop offset="0%" stop-color="#3a3a36" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="radarSweepGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#f3f3f1" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#f3f3f1" stop-opacity="0.32"/>
-            </linearGradient>
-          </defs>
-
-          <!-- PHASE A — POV: on the road, no abstraction yet -->
-          <g id="layerPov">
-            <rect x="-300" y="-300" width="600" height="330" fill="url(#horizonGlow)"/>
-            <line x1="-300" y1="-28" x2="300" y2="-28" stroke="#2c2c2c" stroke-width="1.5"/>
-            <path d="M -330,300 L -18,-28" stroke="#3d3d3a" stroke-width="2" fill="none"/>
-            <path d="M 330,300 L 18,-28" stroke="#3d3d3a" stroke-width="2" fill="none"/>
-            <path d="M 0,300 L 0,-28" stroke="#57574f" stroke-width="2" stroke-dasharray="9 13" fill="none"/>
-            <path d="M -300,-300 L -130,-300 Q -252,-256 -300,-130 Z" fill="#050505" opacity="0.6"/>
-            <path d="M 300,-300 L 130,-300 Q 252,-256 300,-130 Z" fill="#050505" opacity="0.6"/>
-            <g stroke="#8a8a86" stroke-width="3" fill="none" stroke-linecap="round">
-              <path d="M -150,282 Q 0,244 150,282"/>
-              <circle cx="-150" cy="282" r="9" fill="#151515"/>
-              <circle cx="150" cy="282" r="9" fill="#151515"/>
-              <path id="stalkL" d="M -150,282 L -190,178"/>
-              <path id="stalkR" d="M 150,282 L 190,178"/>
-            </g>
-          </g>
-
-          <!-- PHASE B — Mirrors: two extra vantage points on the same trailing vehicle -->
-          <g id="layerMirrors" opacity="0">
-            <g id="mirrorL">
-              <ellipse cx="-190" cy="164" rx="27" ry="18" fill="#151515" stroke="#f3f3f1" stroke-width="1.6"/>
-              <g stroke="#f3f3f1" stroke-width="1" fill="none" transform="translate(-190,164) rotate(-10)">
-                <rect x="-11" y="-4" width="22" height="9" rx="2.5"/>
-                <rect x="-5" y="-9" width="11" height="6" rx="1.5"/>
-              </g>
-              <path d="M -218,146 v-8 h8 M -162,146 v-8 h-8 M -218,182 v8 h8 M -162,182 v8 h-8" stroke="#f3f3f1" stroke-width="1" fill="none" opacity=".85"/>
-            </g>
-            <g id="mirrorR">
-              <ellipse cx="190" cy="164" rx="27" ry="18" fill="#151515" stroke="#f3f3f1" stroke-width="1.6"/>
-              <g stroke="#f3f3f1" stroke-width="1" fill="none" transform="translate(190,164) rotate(10)">
-                <rect x="-11" y="-4" width="22" height="9" rx="2.5"/>
-                <rect x="-5" y="-9" width="11" height="6" rx="1.5"/>
-              </g>
-              <path d="M 162,146 v-8 h8 M 218,146 v-8 h-8 M 162,182 v8 h8 M 218,182 v8 h-8" stroke="#f3f3f1" stroke-width="1" fill="none" opacity=".85"/>
-            </g>
-            <g id="povCarMirrors" stroke="#6b6b67" stroke-width="1.5" fill="none" opacity="0.85">
-              <rect x="-22" y="60" width="44" height="20" rx="6"/>
-              <rect x="-12" y="46" width="24" height="16" rx="5"/>
-            </g>
-          </g>
-
-          <!-- PHASE C — Shape lock: outline settles into a superquadric primitive assembly -->
-          <g id="layerShapeLock" opacity="0">
-            <path id="carOutline" d="M -66,18 L -56,-12 Q -38,-27 0,-27 Q 38,-27 56,-12 L 66,18 Z" fill="none" stroke="#f3f3f1" stroke-width="1.5"/>
-            <circle cx="-42" cy="20" r="13" fill="none" stroke="#f3f3f1" stroke-width="1.5" id="wheelOutlineL"/>
-            <circle cx="42" cy="20" r="13" fill="none" stroke="#f3f3f1" stroke-width="1.5" id="wheelOutlineR"/>
-            <g id="carPrims" fill="none" stroke="#f3f3f1" stroke-width="1.6" opacity="0">
-              <rect id="carBody" x="-58" y="-2" width="116" height="32" rx="10"/>
-              <rect id="carCabin" x="-28" y="-26" width="56" height="26" rx="9"/>
-              <circle id="wheelL" cx="-38" cy="32" r="12"/>
-              <circle id="wheelR" cx="38" cy="32" r="12"/>
-            </g>
-          </g>
-
-          <!-- PHASE D — Radar: everything reduced to a compact occupancy grid -->
-          <g id="layerRadar" opacity="0">
-            <g stroke="#2c2c2c" stroke-width="1" fill="none">
-              <circle cx="0" cy="0" r="88"/>
-              <circle cx="0" cy="0" r="158"/>
-              <circle cx="0" cy="0" r="228"/>
-              <line x1="-256" y1="0" x2="256" y2="0"/>
-              <line x1="0" y1="-256" x2="0" y2="256"/>
-            </g>
-            <g id="radarSweep">
-              <path d="M 0,0 L 228,0 A 228,228 0 0,1 198,110 Z" fill="url(#radarSweepGrad)"/>
-            </g>
-            <path d="M 0,-15 L 11,11 L 0,4 L -11,11 Z" fill="#f3f3f1"/>
-            <g fill="none" stroke="#f3f3f1" stroke-width="1.4">
-              <rect x="-132" y="-172" width="30" height="18" rx="6"/>
-              <rect x="88" y="-142" width="26" height="16" rx="6"/>
-              <rect x="150" y="38" width="24" height="24" rx="7"/>
-              <rect x="-172" y="58" width="28" height="18" rx="6"/>
-              <rect x="18" y="-222" width="20" height="14" rx="5"/>
-              <circle cx="-60" cy="140" r="9"/>
-            </g>
-          </g>
-        </svg>
-        <div class="motion-caption" id="motionCaption"></div>
       </div>
     </section>
 
     <section id="current">
       <div class="wrap">
-        <div class="frame-label"><span class="fnum">02</span> NOW — Current focus</div>
+        <div class="frame-label"><span class="fnum">02</span> NOW · Current focus</div>
         <h2 class="sec-title">What's running</h2>
-        <p class="sec-sub">Last calibrated: July 2026 · Gainesville, FL</p>
-        <p class="now-lead">As a <em>Graduate Research Assistant</em> working with Prof. Henry Medeiros at the University of Florida, I build systems that turn multi-view images directly into compact, interpretable 3D worlds — no camera calibration, no dense voxel grids, just analytic geometric primitives.</p>
+        <p class="sec-sub">Last calibrated: December 26, 2026 · Gainesville, FL</p>
+        <p class="now-lead">As a <em>Graduate Research Assistant</em> working with Prof. Henry Medeiros at the University of Florida, I build systems that turn multi-view images directly into compact, interpretable 3D worlds: no camera calibration, no dense voxel grids, just analytic geometric primitives.</p>
         <div class="chip-row">
           <div class="chip">
-            <span class="chip-tag">3D SHAPE · IN PROGRESS</span>
-            <h4>ViSQ</h4>
-            <p>A query based multiview transformer utilizing a soft point to query assignment mechanism and a two stage decoder for predicting analytic superquadrics directly in world coordinates from RGB images.</p>
-          </div>
-          <div class="chip">
-            <span class="chip-tag">OCCUPANCY · IN PROGRESS</span>
-            <h4>SuperFormer</h4>
-            <p>An end-to-end multi-view transformer for dense 3D semantic occupancy, replacing rigid voxel grids with interpretable superquadric primitive assemblies.</p>
+            <span class="chip-tag">3D RECONSTRUCTION · IN PROGRESS</span>
+            <h4>Superquadric scene abstraction</h4>
+            <p>Ongoing work on multiview 3D reconstruction with superquadrics.</p>
           </div>
           <div class="chip">
             <span class="chip-tag">DETECTION · CVPR 2025</span>
             <h4>CaMuViD</h4>
-            <p>Calibration-free multi-view object detection that fuses features across camera perspectives directly in image space — no bird's-eye view needed.</p>
+            <p>Calibration-free multi-view object detection that fuses features across camera perspectives directly in image space, with no bird's-eye view needed.</p>
           </div>
         </div>
-        <div class="last-ping">LAST MILESTONE: <span class="val">ViSQ submitted to NeurIPS 2026</span> — pending review</div>
       </div>
     </section>
 
     <section id="about">
       <div class="wrap">
-        <div class="frame-label"><span class="fnum">03</span> ABOUT — A brief dispatch</div>
+        <div class="frame-label"><span class="fnum">03</span> ABOUT · A brief dispatch</div>
         <h2 class="sec-title">From pixels to primitives</h2>
         <p class="sec-sub">Bridging 2D images and 3D spatial intelligence.</p>
         <div class="about-grid">
           <div>
-            <p>My research bridges 2D images and 3D spatial intelligence — designing query-based transformers and implicit neural decoders that reconstruct 3D shape and scene structure without relying on rigid camera calibration.</p>
-            <p>At the University of Florida, I work with Prof. Henry Medeiros on ViSQ and SuperFormer, frameworks that fuse self-supervised foundation models with geometric primitives to turn unstructured multi-view captures into compact, analytic 3D assemblies. Earlier work — CaMuViD and CLASP — focused on calibration-free multi-view detection and tracking; before that, I worked independently on generative facial synthesis and image forensics (E2F-GAN, IRL-Net).</p>
+            <p>My research bridges 2D images and 3D spatial intelligence. I design query-based transformers and implicit neural decoders that reconstruct 3D shape and scene structure without relying on rigid camera calibration.</p>
+            <p>At the University of Florida, I work with Prof. Henry Medeiros on multiview 3D reconstruction with superquadrics. Earlier work (CaMuViD and CLASP) focused on calibration-free multi-view detection and tracking; before that, I worked independently on generative facial synthesis and image forensics (E2F-GAN, IRL-Net).</p>
             <p>Day to day that's Python and PyTorch, deformable attention, and a lot of thinking about how to represent the world with fewer, more meaningful numbers. I'm driven by turning complex, unstructured visual environments into clean 3D assets for the next generation of spatial computing and creative tools.</p>
           </div>
           <div class="stat-list">
+            <div class="stat-head mono">PERSONAL RECORDS</div>
             <div class="stat"><span class="num">6</span><span class="lbl">PUBLISHED<br>PAPERS</span></div>
             <div class="stat"><span class="num">3.95</span><span class="lbl">PH.D.<br>GPA</span></div>
             <div class="stat"><span class="num">2</span><span class="lbl">CORE<br>PROJECTS</span></div>
@@ -505,15 +396,15 @@
 
     <section id="log">
       <div class="wrap">
-        <div class="frame-label"><span class="fnum">04</span> LOG — Research timeline</div>
-        <h2 class="sec-title">Frame by frame</h2>
+        <div class="frame-label"><span class="fnum">04</span> RIDE LOG · Research timeline</div>
+        <h2 class="sec-title">Miles so far</h2>
         <p class="sec-sub">A chronological capture of the journey so far.</p>
         <div class="timeline">
           <div class="t-item"><div class="t-date">FEB 2025</div><div class="t-title">CaMuViD accepted to CVPR</div><div class="t-desc">Calibration-free multi-view detection work accepted at the Conference on Computer Vision and Pattern Recognition.</div></div>
           <div class="t-item"><div class="t-date">2023</div><div class="t-title">Published in IJCB</div><div class="t-desc">Co-authored "Synthetic Face Generation via Eyes-to-Face Inpainting."</div></div>
           <div class="t-item"><div class="t-date">2023</div><div class="t-title">Published in IEEE ACCESS</div><div class="t-desc">IRL-Net: inpainted region localization via spatial attention.</div></div>
           <div class="t-item"><div class="t-date">2023</div><div class="t-title">Published in The Journal of Supercomputing</div><div class="t-desc">AdaInNet: an RL-based adaptive inference engine for distributed DNN offloading in IoT-FOG applications.</div></div>
-          <div class="t-item"><div class="t-date">MAY 2023</div><div class="t-title">Began the Ph.D. journey</div><div class="t-desc">Joined Prof. Henry Medeiros' lab at UF to start ViSQ, SuperFormer, CaMuViD, and CLASP.</div></div>
+          <div class="t-item"><div class="t-date">MAY 2023</div><div class="t-title">Began the Ph.D. journey</div><div class="t-desc">Joined Prof. Henry Medeiros' lab at UF to work on 3D reconstruction, CaMuViD, and CLASP.</div></div>
           <div class="t-item"><div class="t-date">JUL 2022</div><div class="t-title">Defended master's thesis</div><div class="t-desc">Completed M.S. in Electrical Engineering at Amirkabir University of Technology, under Prof. Saeed Sharifian.</div></div>
           <div class="t-item"><div class="t-date">2022</div><div class="t-title">Published in IEEE ACCESS</div><div class="t-desc">Co-authored E2FGAN: edge-aware coarse-to-fine GANs for facial inpainting.</div></div>
         </div>
@@ -522,7 +413,7 @@
 
     <section id="research">
       <div class="wrap">
-        <div class="frame-label"><span class="fnum">05</span> PAPERS — Publications</div>
+        <div class="frame-label"><span class="fnum">05</span> PAPERS · Publications</div>
         <h2 class="sec-title">Published work</h2>
         <p class="sec-sub">CVPR · IJCB · IEEE ACCESS · Journal of Supercomputing</p>
         <div class="pub-list">
@@ -537,30 +428,10 @@
 
     <section id="work">
       <div class="wrap">
-        <div class="frame-label"><span class="fnum">06</span> WORK — Projects in the field</div>
+        <div class="frame-label"><span class="fnum">06</span> WORK · Projects in the field</div>
         <h2 class="sec-title">Selected projects</h2>
         <p class="sec-sub">From multi-view geometry to airport checkpoints.</p>
         <div class="proj-grid">
-          <div class="proj-card">
-            <div class="proj-media"><span class="proj-tag">3d shape · 0.98</span>
-              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;"><rect x="0" y="0" width="400" height="250" fill="#1a1a1a"/><g stroke="#3a3a3a" stroke-width="1" fill="none"><path d="M40,30 L185,118"/><path d="M360,30 L215,118"/><path d="M200,225 L200,140"/></g><g stroke="#57574f" stroke-width="1" fill="none" opacity=".7"><rect x="30" y="15" width="20" height="14"/><rect x="350" y="15" width="20" height="14"/><rect x="190" y="212" width="20" height="14"/></g><g stroke="#f3f3f1" stroke-width="1.4" fill="none" opacity=".85"><rect x="168" y="96" width="64" height="46" rx="18"/><circle cx="200" cy="88" r="16"/><rect x="182" y="140" width="36" height="20" rx="9"/></g></svg>
-            </div>
-            <div class="proj-body">
-              <h4>ViSQ: Vision-to-SuperQuadrics</h4>
-              <p>Query-based multiview transformer predicting analytic superquadric primitives directly in world coordinates from RGB images — no online 3D optimization needed.</p>
-              <div class="proj-foot"><span class="proj-stack">PYTORCH · TRANSFORMERS</span><span class="proj-link" style="color:var(--text-dim)">IN PROGRESS</span></div>
-            </div>
-          </div>
-          <div class="proj-card">
-            <div class="proj-media"><span class="proj-tag">occupancy · 0.94</span>
-              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;"><rect x="0" y="0" width="400" height="250" fill="#1a1a1a"/><g stroke="#2c2c2c" stroke-width="1"><line x1="0" y1="190" x2="400" y2="190"/><line x1="0" y1="205" x2="400" y2="205"/><line x1="0" y1="222" x2="400" y2="222"/></g><g stroke="#f3f3f1" stroke-width="1.3" fill="none" opacity=".85"><rect x="55" y="150" width="70" height="34" rx="8"/><rect x="72" y="130" width="36" height="22" rx="7"/><rect x="185" y="160" width="86" height="38" rx="9"/><rect x="205" y="138" width="46" height="24" rx="7"/><rect x="305" y="170" width="56" height="28" rx="7"/><rect x="317" y="152" width="30" height="20" rx="6"/></g></svg>
-            </div>
-            <div class="proj-body">
-              <h4>SuperFormer: 3D Occupancy Abstraction</h4>
-              <p>End-to-end multi-view transformer for dense 3D semantic occupancy, replacing rigid voxel grids with interpretable, analytic superquadric primitive assemblies.</p>
-              <div class="proj-foot"><span class="proj-stack">PYTORCH · TRANSFORMERS</span><span class="proj-link" style="color:var(--text-dim)">In progress</span></div>
-            </div>
-          </div>
           <div class="proj-card">
             <div class="proj-media"><span class="proj-tag">multi-view · 0.97</span><img src="images/CaMuViD.png" alt="CaMuViD project visualization"></div>
             <div class="proj-body">
@@ -583,11 +454,11 @@
 
     <section id="contact">
       <div class="wrap contact-inner">
-        <div class="frame-label"><span class="fnum">07</span> CONTACT — Get in touch</div>
+        <div class="frame-label"><span class="fnum">07</span> CONTACT · Get in touch</div>
         <h2 class="contact-big">Let's talk about <span class="accent">vision</span>, robotics, or research.</h2>
         <div class="contact-row">
           <a href="mailto:amir.etefaghidar@ufl.edu">amir.etefaghidar@ufl.edu</a>
-          <span style="color:var(--text-dim)">·</span><a href="resume.html">Resume ↗</a><span style="color:var(--text-dim)">·</span><span>Gainesville, FL</span>
+          <span style="color:var(--text-dim)">·</span><span>Gainesville, FL</span>
         </div>
         <div class="social-grid">
           <a href="https://www.linkedin.com/in/amir-etefaghi/" target="_blank" rel="noopener">linkedin ↗</a>
@@ -599,105 +470,13 @@
 
     <footer>
       <span>© 2026 Amir Etefaghi Daryani. All rights reserved.</span>
-      <span>v2026.1 · Gainesville, FL · 29.65°N 82.32°W</span>
+      <span>Still proofing · v2026.2 · Gainesville, FL · 29.65°N 82.32°W</span>
     </footer>
   </div>
 
+  <svg class="lift" id="lift" viewBox="0 0 200 40" aria-hidden="true" hidden></svg>
+
 <script>
-  (function(){
-    var wrapper = document.getElementById('motion');
-    if(!wrapper) return;
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    var elFstop = document.getElementById('hud-fstop');
-    var elIso = document.getElementById('hud-iso');
-    var elFocal = document.getElementById('hud-focal');
-
-    var layerPov = document.getElementById('layerPov');
-    var layerMirrors = document.getElementById('layerMirrors');
-    var layerShapeLock = document.getElementById('layerShapeLock');
-    var layerRadar = document.getElementById('layerRadar');
-    var carOutline = document.getElementById('carOutline');
-    var wheelOutlineL = document.getElementById('wheelOutlineL');
-    var wheelOutlineR = document.getElementById('wheelOutlineR');
-    var carPrims = document.getElementById('carPrims');
-    var caption = document.getElementById('motionCaption');
-
-    function mapRange(val, inMin, inMax, outMin, outMax) {
-      if (val <= inMin) return outMin;
-      if (val >= inMax) return outMax;
-      return outMin + (outMax - outMin) * ((val - inMin) / (inMax - inMin));
-    }
-
-    var CAPTIONS = [
-      { from: 0.16, to: 0.50, text: 'MULTI-VIEW · 2 MIRRORS + POV' },
-      { from: 0.50, to: 0.76, text: 'SUPERQUADRIC FIT · LIVE ABSTRACTION' },
-      { from: 0.76, to: 1.01, text: 'OCCUPANCY · RIDER HUD' }
-    ];
-
-    function render(progress){
-      // Layer A — POV & handlebar: present from the start, recedes once we zoom past the mirrors
-      layerPov.style.opacity = 1 - mapRange(progress, 0.50, 0.62, 0, 1);
-
-      // Layer B — mirrors: two extra vantage points on the same trailing vehicle
-      var mirrorsIn = mapRange(progress, 0.16, 0.28, 0, 1);
-      var mirrorsOut = 1 - mapRange(progress, 0.42, 0.52, 0, 1);
-      layerMirrors.style.opacity = Math.min(mirrorsIn, mirrorsOut);
-
-      // Layer C — shape lock: outline settles into an assembled superquadric primitive
-      var lockIn = mapRange(progress, 0.46, 0.56, 0, 1);
-      var lockOut = 1 - mapRange(progress, 0.74, 0.82, 0, 1);
-      layerShapeLock.style.opacity = Math.min(lockIn, lockOut);
-      var outlineOpacity = 1 - mapRange(progress, 0.56, 0.66, 0, 1);
-      var primsOpacity = mapRange(progress, 0.58, 0.68, 0, 1);
-      carOutline.style.opacity = outlineOpacity;
-      wheelOutlineL.style.opacity = outlineOpacity;
-      wheelOutlineR.style.opacity = outlineOpacity;
-      carPrims.style.opacity = primsOpacity;
-
-      // Layer D — radar: everything around the bike reduced to a compact occupancy grid
-      layerRadar.style.opacity = mapRange(progress, 0.80, 0.92, 0, 1);
-
-      // Caption
-      var text = '';
-      for (var i = 0; i < CAPTIONS.length; i++) {
-        if (progress >= CAPTIONS[i].from && progress < CAPTIONS[i].to) { text = CAPTIONS[i].text; break; }
-      }
-      if (caption.textContent !== text) caption.textContent = text;
-      caption.classList.toggle('active', text !== '');
-
-      // HUD ticks along for the ride
-      var fstops = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16];
-      var isos = [100, 200, 400, 800, 1600, 3200, 6400];
-      var focals = [200, 135, 105, 85, 70, 50, 35, 28, 24];
-      var fi = Math.min(fstops.length - 1, Math.floor(progress * fstops.length));
-      var ii = Math.min(isos.length - 1, Math.floor(progress * isos.length));
-      var zi = Math.min(focals.length - 1, Math.floor(progress * focals.length));
-      if(elFstop) elFstop.textContent = fstops[fi].toFixed(1);
-      if(elIso) elIso.textContent = isos[ii];
-      if(elFocal) elFocal.textContent = focals[zi] + 'mm';
-    }
-
-    if (reduceMotion) {
-      wrapper.classList.add('reduced-motion');
-      render(0.9); // land on the most information-dense, static frame
-      return;
-    }
-
-    var ticking = false;
-    function update(){
-      ticking = false;
-      var rect = wrapper.getBoundingClientRect();
-      var scrollable = rect.height - window.innerHeight;
-      var progress = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
-      render(progress);
-    }
-    function onScroll(){ if(!ticking){ window.requestAnimationFrame(update); ticking = true; } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  })();
-
   function tick(){
     var el = document.getElementById('hud-clock');
     if(!el) return;
@@ -726,6 +505,109 @@
       }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
       sections.forEach(function(s){ obs.observe(s); });
     }
+  })();
+
+  // Superquadric hero: motorcycle -> barbell -> loaf
+  (function(){
+    var fit=document.getElementById('fit'), cv=document.getElementById('sq'), cx=cv.getContext&&cv.getContext('2d');
+    if(!cx) return;
+    fit.hidden=false;
+    var hero=document.getElementById('hero'), lift=document.getElementById('lift'), P=Math.PI;
+    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function W(a,e1,e2,p,r,h){ return {a:a,e1:e1,e2:e2,p:p,r:r||[0,0,0],h:h||0}; }
+    var S=[
+      // motorcycle: tires, engine, tank, seat, tail, fork, handlebar, headlight, exhaust, front fender
+      [W([.42,.42,.15],.55,1,[-.8,.42,0]),W([.42,.42,.13],.55,1,[.86,.42,0]),W([.34,.25,.2],.25,.3,[-.02,.47,0]),W([.36,.2,.22],.7,.7,[.16,.87,0],[0,0,.08],1),W([.33,.08,.16],.4,.5,[-.38,.8,0]),W([.24,.065,.13],.6,.7,[-.82,.88,0],[0,0,.22]),W([.055,.055,.42],.1,1,[.7,.77,0],[-P/2,0,.4]),W([.035,.035,.38],.1,1,[.51,1.19,0]),W([.15,.15,.14],1,1,[.76,1.02,0]),W([.085,.085,.56],.15,1,[-.55,.27,.26],[0,P/2,-.06]),W([.27,.06,.14],.6,.7,[.9,.88,0],[0,0,-.18])],
+      // barbell
+      [W([.45,.45,.05],.15,1,[0,.6,-.7]),W([.45,.45,.05],.15,1,[0,.6,.7]),W([.36,.36,.05],.15,1,[0,.6,.82],0,1),W([.36,.36,.05],.15,1,[0,.6,-.82]),W([.06,.06,.04],.2,1,[0,.6,.93]),W([.03,.03,1.3],.1,1,[0,.6,0]),W([.06,.06,.04],.2,1,[0,.6,-.93]),W([.04,.04,.22],.1,1,[0,.6,0]),W([.08,.08,.035],.2,1,[0,.6,.61]),W([.08,.08,.035],.2,1,[0,.6,-.61]),W([.27,.27,.04],.15,1,[0,.6,-.91])],
+      // loaf, rolls and rolling pin
+      [W([.18,.14,.18],1,1,[.9,.25,.3]),W([.18,.14,.18],1,1,[.9,.25,-.25]),W([.55,.28,.32],.3,.3,[0,.4,0]),W([.5,.15,.28],1,1,[0,.66,0],0,1),W([.2,.18,.2],1,1,[-.9,.2,-.3]),W([.17,.13,.17],1,1,[.55,.22,-.7]),W([.08,.08,.6],.9,1,[-.2,.12,.75],[0,P/2,0]),W([.035,.035,.2],.2,1,[-.82,.12,.75],[0,P/2,0]),W([.14,.11,.14],1,1,[-.8,.18,.35]),W([.035,.035,.2],.2,1,[.42,.12,.75],[0,P/2,0]),W([.15,.12,.15],1,1,[-.45,.18,-.7])]
+    ];
+    var names=['motorcycle','barbell','loaf of bread'];
+    var buttons=fit.querySelectorAll('button[data-s]');
+    var t=0, tg=0, yaw=.6, pts=false, visible=true;
+    function sp(v,e){ return Math.sign(v)*Math.pow(Math.abs(v),e); }
+    function mix(a,b,k){ return a+(b-a)*k; }
+    function prim(i){
+      var s=Math.floor(Math.min(t,1.999)), k=t-s; k=k*k*(3-2*k);
+      var A=S[s][i], B=S[s+1][i], m=function(x){ return function(v,j){ return mix(v,x[j],k); }; };
+      return {a:A.a.map(m(B.a)), e1:mix(A.e1,B.e1,k), e2:mix(A.e2,B.e2,k), p:A.p.map(m(B.p)), r:A.r.map(m(B.r)), h:k<.5?A.h:B.h};
+    }
+    function turn(u,v,a){ var c=Math.cos(a), s=Math.sin(a); return [u*c-v*s, u*s+v*c]; }
+    function surf(q,et,om){
+      var c=sp(Math.cos(et),q.e1);
+      var x=q.a[0]*c*sp(Math.cos(om),q.e2), y=q.a[1]*c*sp(Math.sin(om),q.e2), z=q.a[2]*sp(Math.sin(et),q.e1), r;
+      r=turn(y,z,q.r[0]); y=r[0]; z=r[1];
+      r=turn(z,x,q.r[1]); z=r[0]; x=r[1];
+      r=turn(x,y,q.r[2]); x=r[0]; y=r[1];
+      return [x+q.p[0], y+q.p[1], z+q.p[2]];
+    }
+    function proj(v,w,h){
+      var a=turn(v[0],v[2],yaw), x=a[0], z=a[1], b=turn(v[1]-.6,z,.32), y=b[0]; z=b[1];
+      var d=4.2/(4.2+z), f=Math.min(w,h*1.2)*.36;
+      return [w/2+x*f*d, h/2-y*f*d];
+    }
+    function path(pointsList){ cx.beginPath(); pointsList.forEach(function(p,i){ i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]); }); cx.stroke(); }
+    function draw(){
+      var dp=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
+      if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){ cv.width=Math.round(w*dp); cv.height=Math.round(h*dp); }
+      cx.setTransform(dp,0,0,dp,0,0); cx.clearRect(0,0,w,h);
+      cx.strokeStyle='#26272b'; cx.lineWidth=1;
+      for(var g=-3;g<=3;g++){ path([proj([g*.4,0,-1.2],w,h),proj([g*.4,0,1.2],w,h)]); path([proj([-1.2,0,g*.4],w,h),proj([1.2,0,g*.4],w,h)]); }
+      var key;
+      for(var i=0;i<11;i++){
+        var q=prim(i), col=q.h?'#e8a33d':'#ece8e1', a, b, line;
+        if(q.h) key=q;
+        if(pts){
+          cx.fillStyle=col;
+          for(a=0;a<14;a++) for(b=0;b<24;b++){ var p=proj(surf(q,-P/2+P*(a+.5)/14,2*P*b/24),w,h); cx.fillRect(p[0]-.8,p[1]-.8,1.6,1.6); }
+        } else {
+          cx.strokeStyle=col; cx.globalAlpha=q.h?.95:.65; cx.lineWidth=q.h?1.2:.8;
+          for(a=1;a<8;a++){ line=[]; for(b=0;b<=32;b++) line.push(proj(surf(q,-P/2+P*a/8,2*P*b/32),w,h)); path(line); }
+          for(b=0;b<12;b++){ line=[]; for(a=0;a<=16;a++) line.push(proj(surf(q,-P/2+P*a/16,2*P*b/12),w,h)); path(line); }
+          cx.globalAlpha=1;
+        }
+      }
+      var n=Math.round(t);
+      if(key) document.getElementById('hud-eps').textContent='ε1 '+key.e1.toFixed(2)+' · ε2 '+key.e2.toFixed(2);
+      cv.setAttribute('aria-label','Superquadric '+names[n]);
+      buttons.forEach(function(el,j){ el.setAttribute('aria-pressed', j===n); });
+    }
+    function plates(){
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var n=Math.round(3*Math.min(1,max>0?window.scrollY/max:0)), svg='<rect x="10" y="18" width="180" height="4" fill="#8a877f"/>';
+      for(var i=0;i<3;i++){ var hh=30-i*6, c=i<n?'#e8a33d':'#34353a';
+        svg+='<rect x="'+(34+i*11)+'" y="'+(20-hh/2)+'" width="8" height="'+hh+'" rx="2" fill="'+c+'"/><rect x="'+(158-i*11)+'" y="'+(20-hh/2)+'" width="8" height="'+hh+'" rx="2" fill="'+c+'"/>'; }
+      lift.innerHTML=svg;
+    }
+    function layout(){
+      var pin=!still && window.innerWidth>=900 && window.innerHeight>=840;
+      hero.classList.toggle('pinned',pin);
+      plates();
+    }
+    function scroll(){
+      plates();
+      if(!hero.classList.contains('pinned')) return;
+      var run=hero.offsetHeight-window.innerHeight;
+      tg=2*Math.min(1,Math.max(0,window.scrollY/run));
+    }
+    buttons.forEach(function(el){ el.addEventListener('click',function(){
+      var n=+el.dataset.s;
+      if(hero.classList.contains('pinned')) window.scrollTo(0,(hero.offsetHeight-window.innerHeight)*n/2);
+      else { tg=n; if(still){ t=n; draw(); } }
+    }); });
+    var modes=fit.querySelectorAll('button[data-m]');
+    modes.forEach(function(el){ el.addEventListener('click',function(){
+      pts=el.dataset.m==='1';
+      modes.forEach(function(o){ o.setAttribute('aria-pressed', o===el); });
+      draw();
+    }); });
+    lift.removeAttribute('hidden');
+    window.addEventListener('scroll',scroll,{passive:true});
+    window.addEventListener('resize',function(){ layout(); draw(); });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible=e[0].isIntersecting; }).observe(cv);
+    layout(); scroll(); draw();
+    if(!still) (function loop(){ if(visible){ t+=(tg-t)*.09; if(Math.abs(tg-t)<.002) t=tg; yaw=.6+.45*Math.sin(Date.now()/3500); draw(); } requestAnimationFrame(loop); })();
   })();
 </script>
 </body>
